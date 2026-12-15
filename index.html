@@ -1,209 +1,157 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Hariom Upadhyay — Building ideas at the intersection of data, AI and creative technology.">
-<title>Hariom Upadhyay — Building What's Next</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script>(function(){try{var t=localStorage.getItem('portfolio-theme')||'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
-<noscript><style>.section{opacity:1!important;transform:none!important}</style></noscript>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.143.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.143.0/examples/jsm/"}}</script>
-</head>
-<body>
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hariom Upadhyay | Computer Science Student</title>
+    <meta
+      name="description"
+      content="Explore Hariom Upadhyay’s projects in machine learning, data science and web development."
+    />
+    <link rel="icon" href="assets/mark.svg" />
+    <link
+      rel="preload"
+      href="assets/font.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
-<header class="nav">
-  <a href="#hero" class="nav-logo">HARIOM</a>
-  <nav class="nav-links">
-    <a href="#work" data-nav="work">Work</a>
-    <a href="#about" data-nav="about">About</a>
-    <a href="#process" data-nav="process">Process</a>
-    <a href="#experiments" data-nav="experiments">Experiments</a>
-    <a href="#contact" data-nav="contact">Contact</a>
-  </nav>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light theme">
-    <span class="theme-icon" id="themeIcon">🌙</span>
-  </button>
-</header>
-
-<nav class="mobile-nav" aria-label="Mobile navigation">
-  <a href="#hero" data-nav="hero">Home</a>
-  <a href="#work" data-nav="work">Work</a>
-  <a href="#about" data-nav="about">About</a>
-  <a href="#process" data-nav="process">Process</a>
-  <a href="#contact" data-nav="contact">Contact</a>
-</nav>
-
-<main>
-  <section class="section hero" id="hero">
-    <div class="hero-content">
-      <div class="hero-label">DATA × AI × CREATIVE TECHNOLOGY</div>
-      <h1 class="hero-name">HARIOM<br>UPADHYAY</h1>
-      <p class="hero-statement">Building ideas at the intersection of <em>data, AI &amp; technology.</em></p>
-      <p class="hero-intro">BSc Computer Science student exploring data, AI, machine learning and creative technology — building practical products from ideas.</p>
-      <div class="hero-actions">
-        <a href="#work" class="btn btn-primary magnetic">Explore my work</a>
-        <a href="https://github.com/G1OUL" target="_blank" rel="noreferrer" class="btn btn-ghost magnetic">GitHub ↗</a>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      { "imports": { "three": "./assets/three.js" } }
+    </script>
+    <script type="module" src="script.js"></script>
+  </head>
+  <body id="top">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="out" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24">
+        <path d="M12 3v18M4 13l8 8 8-8" />
+      </symbol>
+    </svg>
+    <div id="shower" aria-hidden="true"></div>
+    <button id="motion" hidden aria-label="Pause animation">
+      <svg viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" /></svg>
+    </button>
+    <main>
+      <div id="orbit">
+        <section class="sky" aria-labelledby="name">
+          <img
+            class="galaxy"
+            src="assets/galaxy.webp"
+            alt=""
+            fetchpriority="high"
+          />
+          <img
+            class="astronaut"
+            src="assets/astronaut.webp"
+            alt="An astronaut floating above Earth"
+            fetchpriority="high"
+          />
+          <canvas id="stars" aria-hidden="true"></canvas>
+          <header>
+            <a class="brand" href="#top" aria-label="Hariom Upadhyay home"
+              ><img src="assets/mark.svg" alt=""
+            /></a>
+            <nav id="links">
+              <a href="#work">Projects</a><a href="#about">About</a
+              ><a href="#contact">Contact</a>
+            </nav>
+            <a
+              class="github"
+              href="https://github.com/G1OUL"
+              target="_blank"
+              rel="noreferrer"
+              >GitHub <svg><use href="#out" /></svg
+            ></a>
+            <button
+              id="menu"
+              aria-expanded="false"
+              aria-controls="links"
+              aria-label="Navigation"
+            >
+              <svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" /></svg>
+            </button>
+          </header>
+          <div class="intro">
+            <p>Computer Science Student</p>
+            <h1 id="name">Hariom<br />Upadhyay</h1>
+            <p class="lead">Exploring AI, data science and web development.</p>
+            <a href="#work" class="button"
+              >View projects
+              <svg viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8" /></svg
+            ></a>
+          </div>
+          <a class="scroll" href="#work" aria-label="Scroll to projects"
+            ><svg viewBox="0 0 28 56">
+              <rect x="3" y="1" width="22" height="36" rx="11" />
+              <path d="M14 10v6M6 46l8 8 8-8" /></svg
+          ></a>
+        </section>
       </div>
-    </div>
-    <div class="scroll-hint">Scroll ↓</div>
-  </section>
-
-  <section class="section identity" id="identity">
-    <div class="section-inner">
-      <div class="section-number">01</div>
-      <div class="section-label">WHO I AM</div>
-      <h2 class="section-heading">I'm Hariom.</h2>
-      <p class="section-body">I like taking an idea apart, understanding how it works, and building something better.</p>
-    </div>
-  </section>
-
-  <section class="section about" id="about">
-    <div class="section-inner">
-      <div class="section-label">02 / IDENTITY</div>
-      <h2 class="section-heading">Curious<br>by default.</h2>
-      <p class="section-body">I work across Python, SQL, Excel, Power BI, AI/ML and web development. I enjoy turning messy problems into structured systems and transforming ideas into working experiences.</p>
-      <div class="metadata">
-        <div><span>BASED IN</span><strong>INDIA</strong></div>
-        <div><span>EDUCATION</span><strong>BSc COMPUTER SCIENCE</strong></div>
-        <div><span>FOCUS</span><strong>DATA × AI × CREATIVE TECH</strong></div>
-      </div>
-      <div class="skills">
-        <div class="skill-group">
-          <div class="skill-title">DATA</div>
-          <div class="skill-items"><span>Python</span><span>SQL</span><span>Excel</span><span>Power BI</span><span>EDA</span><span>Data Cleaning</span></div>
+      <section class="wrap" id="work">
+        <div class="heading">
+          <h2>Projects</h2>
+          <div id="filters" aria-label="Filter projects">
+            <button aria-pressed="true">All</button
+            ><button aria-pressed="false">AI & ML</button
+            ><button aria-pressed="false">Data</button
+            ><button aria-pressed="false">Web</button>
+          </div>
         </div>
-        <div class="skill-group">
-          <div class="skill-title">AI / ML</div>
-          <div class="skill-items"><span>Machine Learning</span><span>Classification</span><span>AI Concepts</span><span>Image Processing</span></div>
+        <div id="cards"></div>
+      </section>
+      <section id="about">
+        <div class="wrap columns">
+          <div>
+            <h2>About me</h2>
+            <p>
+              I'm Hariom, a BSc Computer Science student. I like starting with a
+              question and following it from the dataset to the interface.
+            </p>
+            <p>
+              For my capstone, SmartLoan AI, I wanted to see how bank offers
+              compare once you factor in fees and insurance. My other projects
+              explore how computers recognize patterns, from identifying flowers
+              to matching people with things they might like.
+            </p>
+          </div>
+          <dl>
+            <dt>Programming</dt>
+            <dd>Python, R, SQL, JavaScript</dd>
+            <dt>Data and visualization</dt>
+            <dd>Excel, Power BI, ggplot2</dd>
+            <dt>Web and 3D</dt>
+            <dd>HTML, CSS, Three.js</dd>
+          </dl>
         </div>
-        <div class="skill-group">
-          <div class="skill-title">DEVELOPMENT</div>
-          <div class="skill-items"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Flask</span><span>SQLite</span><span>Git / GitHub</span></div>
-        </div>
+      </section>
+    </main>
+    <footer class="wrap" id="contact">
+      <h2>Get in touch</h2>
+      <a href="mailto:cshariomupadhyay@gmail.com"
+        >cshariomupadhyay@gmail.com <svg><use href="#out" /></svg
+      ></a>
+      <div class="end">
+        <a href="https://github.com/G1OUL"
+          >GitHub <svg><use href="#out" /></svg></a
+        ><a href="https://www.linkedin.com/in/Hariom-Upadhyay-b07848317"
+          >LinkedIn <svg><use href="#out" /></svg></a
+        ><a href="#top">Back to top ↑</a>
       </div>
-    </div>
-  </section>
-
-  <section class="section projects" id="work">
-    <div class="section-inner">
-      <div class="section-label">03 / SELECTED WORK</div>
-      <h2 class="section-heading">Ideas turned into<br><em>working products.</em></h2>
-
-      <div class="project-showcase">
-        <div class="project-number">01</div>
-        <div class="project-content">
-          <div class="project-tag">FINTECH × AI × FLASK</div>
-          <h3 class="project-title">SmartLoan AI</h3>
-          <p class="project-desc">An AI-assisted loan decision platform designed to simplify eligibility, lender comparison and financial decision support.</p>
-          <div class="project-tech"><span>Flask</span><span>SQLite</span><span>Python</span><span>AI</span></div>
-          <a href="https://github.com/G1OUL/Smartloan-AI" target="_blank" rel="noreferrer" class="btn btn-ghost magnetic">View project ↗</a>
-        </div>
-      </div>
-
-      <div class="project-showcase alt">
-        <div class="project-number">02</div>
-        <div class="project-content">
-          <div class="project-tag">AUTOMOTIVE × AI × CREATIVE TECH</div>
-          <h3 class="project-title">CarForge AI</h3>
-          <p class="project-desc">An interactive concept for redesigning and customizing cars using AI-assisted creative workflows.</p>
-          <div class="project-tech"><span>AI</span><span>Creative Tech</span><span>Interactive</span></div>
-          <a href="https://github.com/G1OUL/car" target="_blank" rel="noreferrer" class="btn btn-ghost magnetic">View project ↗</a>
-        </div>
-      </div>
-
-      <div class="project-showcase">
-        <div class="project-number">03</div>
-        <div class="project-content">
-          <div class="project-tag">ML × NASA DATA × IMAGE PROCESSING</div>
-          <h3 class="project-title">Coastal Erosion ML</h3>
-          <p class="project-desc">A machine-learning and image-processing framework exploring coastal erosion under climate-change scenarios.</p>
-          <div class="project-tech"><span>ML</span><span>NASA Data</span><span>Image Processing</span></div>
-          <a href="https://github.com/G1OUL" target="_blank" rel="noreferrer" class="btn btn-ghost magnetic">View work ↗</a>
-        </div>
-      </div>
-
-      <div class="project-showcase alt">
-        <div class="project-number">04</div>
-        <div class="project-content">
-          <div class="project-tag">DATA × QA × NORMALISATION</div>
-          <h3 class="project-title">MASTERDB Curation</h3>
-          <p class="project-desc">Dataset curation, normalization, canonical registration, validation and metadata preparation.</p>
-          <div class="project-tech"><span>Data</span><span>QA</span><span>Normalisation</span></div>
-          <a href="https://github.com/G1OUL/Bhiv-masterdb" target="_blank" rel="noreferrer" class="btn btn-ghost magnetic">View repository ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section process" id="process">
-    <div class="section-inner">
-      <div class="section-label">04 / PROCESS</div>
-      <h2 class="section-heading">How I build.</h2>
-      <div class="process-stages">
-        <div class="process-stage"><span class="stage-num">01</span><strong>Understand</strong><p>Define the problem.</p></div>
-        <div class="process-stage"><span class="stage-num">02</span><strong>Structure</strong><p>Organize information and data.</p></div>
-        <div class="process-stage"><span class="stage-num">03</span><strong>Build</strong><p>Turn the idea into a working system.</p></div>
-        <div class="process-stage"><span class="stage-num">04</span><strong>Validate</strong><p>Test, debug and improve.</p></div>
-        <div class="process-stage"><span class="stage-num">05</span><strong>Ship</strong><p>Turn the result into something usable.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section focus" id="focus">
-    <div class="section-inner">
-      <div class="section-label">05 / CURRENT FOCUS</div>
-      <h2 class="section-heading">Currently<br>exploring</h2>
-      <div class="focus-grid">
-        <div class="focus-item"><strong>Data Analytics</strong><p>Turning data into useful decisions.</p></div>
-        <div class="focus-item"><strong>AI / Machine Learning</strong><p>Understanding intelligent systems and practical AI.</p></div>
-        <div class="focus-item"><strong>Creative Technology</strong><p>Combining design, code and interactive experiences.</p></div>
-        <div class="focus-item"><strong>Startup / Product Building</strong><p>Turning ideas into real products.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section experiments" id="experiments">
-    <div class="section-inner">
-      <div class="section-label">06 / EXPERIMENTS</div>
-      <h2 class="section-heading">Not everything<br>has to be a product.</h2>
-      <div class="experiment-tags">
-        <span class="exp-tag">AI Experiments</span>
-        <span class="exp-tag">Data Visualizations</span>
-        <span class="exp-tag">UI Experiments</span>
-        <span class="exp-tag">Three.js</span>
-        <span class="exp-tag">Automation</span>
-        <span class="exp-tag">ML Experiments</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section contact" id="contact">
-    <div class="section-inner">
-      <h2 class="contact-heading">Have an idea?</h2>
-      <h2 class="contact-subheading">Let's build it.</h2>
-      <div class="contact-actions">
-        <a href="mailto:cshariomupadhyay@gmail.com" class="btn btn-primary magnetic">Start a conversation</a>
-        <a href="https://github.com/G1OUL" target="_blank" rel="noreferrer" class="btn btn-ghost magnetic">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/Hariom-Upadhyay-b07848317" target="_blank" rel="noreferrer" class="btn btn-ghost magnetic">LinkedIn ↗</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <span>© 2026 Hariom Upadhyay</span>
-  <span>Built with curiosity.</span>
-  <span>@G1OUL</span>
-</footer>
-
-<script type="module" src="script.js"></script>
-</body>
+      <small
+        >Earth maps by
+        <a href="https://www.solarsystemscope.com/textures/"
+          >Solar System Scope</a
+        >
+        ·
+        <a href="https://creativecommons.org/licenses/by/4.0/"
+          >CC BY 4.0</a
+        ></small
+      >
+    </footer>
+  </body>
 </html>
