@@ -4,7 +4,7 @@ This static portfolio presents six GitHub projects alongside an animated starfie
 
 ## Preview
 
-Run `docker compose -f docker-compose.base44.yml up -d --build` or `npx http-server . -a 127.0.0.1 -p 3000 -c-1` and visit http://127.0.0.1:3000/. Use HTTP so the browser can load ES modules.
+Run `npx http-server . -a 127.0.0.1 -p 3000 -c-1` and visit http://127.0.0.1:3000/. Use HTTP so the browser can load ES modules.
 
 ## Editing the site
 
