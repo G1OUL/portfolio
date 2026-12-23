@@ -1,6 +1,6 @@
 ﻿# Hariom Upadhyay | Space portfolio
 
-This portfolio features six GitHub projects and two ways to explore space. Switch between Earth, Venus and Mars on the homepage, or open Planet Jump to travel from Mars to Earth and Venus. Mercury is the final preview. Select Restart to travel again or press Escape to return to the portfolio.
+The homepage opens directly on the Mars About screen in Planet Jump. Travel to Earth for six GitHub projects and Venus for contact links. Mercury is the final preview. Select Exit or press Escape to open the scrolling Earth portfolio at `#top`.
 
 ## Preview
 

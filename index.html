@@ -3283,7 +3283,7 @@
           v.load();
         });
       }
-      async function begin() {
+      async function begin(direct = false) {
         const id = ++session;
         cancelAnimationFrame(frame);
         resetVideos();
@@ -3311,7 +3311,7 @@
         const skip = new Promise((r) => (endIntro = r));
         skipIntro = endIntro;
         $("#skip").onclick = skipIntro;
-        if (!paused) {
+        if (!paused && !direct) {
           loader.poster = fallback.begin3;
           const intro = async () => {
             if (!(await prepare(loader, 3, id)) || !valid(id) || pre.hidden) return;
@@ -3345,6 +3345,14 @@
           if (valid(id)) logo.classList.add("is-settled");
         }, 2000);
         if (!paused) start(mars);
+        if (direct) {
+          count.hidden = true;
+          scale = 1;
+          busy = false;
+          jump.classList.add("intro-ready", "mask-revealing", "content-revealing");
+          jump.focus({ preventScroll: true });
+          return;
+        }
         await ready;
         if (!valid(id)) return;
         jump.classList.add("intro-ready");
@@ -3418,15 +3426,15 @@
         }
       }
       portal.onclick = travel;
-      $("#restart").onclick = begin;
+      $("#restart").onclick = () => begin();
       function openJump() {
         if (jump.open) return;
         jump.showModal();
         updateVideo();
-        begin();
+        begin(!location.hash);
       }
       function closeJump() {
-        if (location.hash === "#jump") history.replaceState(history.state, "", "#top");
+        if (!location.hash || location.hash === "#jump") history.replaceState(history.state, "", "#top");
         ++session;
         cancelAnimationFrame(frame);
         jump.close();
@@ -3464,7 +3472,7 @@
       for (const button of all(".route button"))
         button.onclick = () => navigateStop(button.dataset.go);
       function syncTour() {
-        if (location.hash === "#jump") openJump();
+        if (!location.hash || location.hash === "#jump") openJump();
         else if (jump.open) closeJump();
       }
       window.addEventListener("hashchange", syncTour);
