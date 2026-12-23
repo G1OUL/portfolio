@@ -1,24 +1,20 @@
 ﻿# Hariom Upadhyay | Space portfolio
 
-This static portfolio presents six GitHub projects alongside an animated starfield and a floating astronaut.
+This portfolio features six GitHub projects and two ways to explore space. Switch between Earth, Venus and Mars on the homepage, or open Planet Jump to travel from Mars to Earth and Venus. Mercury is the final preview. Select Restart to travel again or press Escape to return to the portfolio.
 
 ## Preview
 
-Run `npx http-server . -a 127.0.0.1 -p 3000 -c-1` and visit http://127.0.0.1:3000/. Use HTTP so the browser can load ES modules.
+Open `index.html` directly or run `npx http-server . -a 127.0.0.1 -p 3000 -c-1` and visit http://127.0.0.1:3000/.
 
 ## Editing the site
 
-- Edit profile text and contact links in `index.html`.
-- Edit projects and filters in `script.js`.
-- Adjust typography and responsive layout in `styles.css`.
-- The galaxy and astronaut are separate generated WebP images in `assets/`.
-- `stars.js` animates the astronaut and Three.js starfield. Motion pauses offscreen and starts disabled if reduced motion is preferred. The page works without WebGL.
-- The site includes Three.js r170 and Plus Jakarta Sans with license files.
+- All active HTML, CSS and JavaScript are in `index.html`. Edit the `projects` array for work samples, `descriptions` for hero text and `states` for the portal destinations.
+- The page uses Google Fonts and remote media. Embedded stills and WebM portal clips provide fallbacks. The rotating globe uses native WebGL when available.
 
 GitHub Pages can serve the repository root without a build step.
 
 ## Scroll animation
 
-The opening section pulls back from the horizon to a globe whose rotation follows scroll position. The meteor shower starts as the globe recedes. Motion can be disabled with the fixed play/pause control. Reduced-motion mode skips the sticky animation.
+The opening section pulls back from the selected planet’s horizon to a globe whose rotation follows scroll position. Earth uses blue accents, Venus uses gold and Mars uses orange-red. The meteor shower starts as the globe recedes. Motion can be disabled with the fixed play/pause control. Reduced-motion mode skips the sticky animation.
 
-The globe in `earth.js` combines day, night and cloud textures by [Solar System Scope](https://www.solarsystemscope.com/textures/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The shader adds lighting and an atmospheric glow.
+The globes use resized Earth day, night and cloud maps, the Venus atmosphere map and the Mars surface map by [Solar System Scope](https://www.solarsystemscope.com/textures/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The shader adds lighting and an atmospheric glow.
