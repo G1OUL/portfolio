@@ -6,6 +6,8 @@ This portfolio features six GitHub projects and two ways to explore space. Switc
 
 Open `index.html` directly or run `npx http-server . -a 127.0.0.1 -p 3000 -c-1` and visit http://127.0.0.1:3000/.
 
+Open `/#jump` for the portfolio tour. Mars introduces Hariom and his skills, Earth links to the six projects, and Venus offers contact options. Use the top navigation to skip to any stop, or select the circular portal to fly to the next one. Each stop also has a Planet facts view.
+
 ## Editing the site
 
 - All active HTML, CSS and JavaScript are in `index.html`. Edit the `projects` array for work samples, `descriptions` for hero text and `states` for the portal destinations.

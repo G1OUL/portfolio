@@ -2170,6 +2170,135 @@
           line-height: 1.4;
         }
       }
+
+      /* Keep the focus target on screen even when the artwork bleeds off the edge. */
+      .cta .planet {
+        --diameter: calc(143 * var(--u));
+        width:calc(var(--diameter) * .5);
+        height:var(--diameter);
+        background-size:var(--diameter) var(--diameter);
+        overflow:clip;
+        border-radius:0;
+        transform:none;
+      }
+      .cta .planet-l {left:0;background-position:right center}
+      .cta .planet-r {right:calc(-1 * var(--gutter) * var(--u));background-position:left center}
+      .cta .planet img {width:var(--diameter);max-width:none;pointer-events:none}
+      .cta .planet-l img {margin-left:-100%}
+      @media (max-width:579px),(max-height:620px) {
+        .cta .planet {--diameter:calc(89 * var(--u))}
+        .cta .planet-l {left:calc(-26 * var(--u))}
+        .cta .planet-r {right:calc(-26 * var(--u))}
+      }
+      /* Planet Jump */
+      .experience { --pad:clamp(25px,5vw,100px); --highlight:#ffc6a1; font-family:var(--font-body); }
+      .experience[data-planet="earth"] { --highlight:#96eaff }
+      .experience[data-planet="venus"] { --highlight:#ffda87 }
+      .experience::after {
+        content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+        background:linear-gradient(90deg,#070609db, #08080c88 42%, transparent 72%),
+          linear-gradient(#04050899, transparent 25%,transparent 70%,#04050899);
+        transition:opacity .5s;
+      }
+      .experience.is-transitioning::after { opacity:.2 }
+      .experience .header {
+        left:var(--pad);right:var(--pad);top:0;height:clamp(68px,11dvh,108px);
+        border-bottom:1px solid #ffffff45;gap:10px;
+      }
+      .brand {font:600 22px var(--font-logo);letter-spacing:-.05em}
+      .brand span {color:var(--highlight)}
+      .floating-logo {font:400 46px var(--font-serif);letter-spacing:-.09em}
+      .floating-logo.is-docked {opacity:0;transition:opacity .45s;pointer-events:none}
+      .route {display:flex;gap:clamp(16px,3vw,54px);align-items:center}
+      .route button {position:relative;font-size:16px;padding:10px 0;color:#fff;opacity:.78}
+      .route button:before {content:attr(data-step);font:11px monospace;margin-right:8px}
+      .route button[aria-current], .route button:hover {color:var(--highlight);opacity:1}
+      .route button[aria-current]:after {
+        content:"";position:absolute;bottom:2px;left:0;right:0;height:2px;background:currentColor;
+      }
+      .experience .menu {height:38px;color:white;border:1px solid #fff8;background:#12121240}
+      .experience .menu:hover {background:#fff;color:#111}
+      .experience .planet-content {
+        left:var(--pad);right:auto;top:clamp(80px,13dvh,128px);bottom:5dvh;
+        width:44vw;display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+        gap:clamp(15px,3.2dvh,42px);text-shadow:0 2px 8px #0005;
+      }
+      .stop-switch {display:flex;align-items:center;gap:20px;pointer-events:auto}
+      .stop-switch button {font-size:14px;padding:5px 0;border-bottom:1px solid transparent}
+      .stop-switch button[aria-pressed=true]{color:var(--highlight);border-color:currentColor}
+      #planet-title {font:600 12px var(--font-body);letter-spacing:.23em;color:var(--highlight);display:flex;align-items:center;gap:10px}
+      #planet-title:before {content:"";width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 30% 32%,var(--highlight),transparent 76%);border:1px solid currentColor}
+      .stop {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;pointer-events:auto;padding:3px 4px 4px 0}
+      .stop[data-view="facts"] #personal, .stop[data-view="personal"] #facts {display:none}
+      .stop #facts {width:100%;max-width:none;font-size:clamp(14px,1.25vw,20px)}
+      .stop .fact {opacity:1;animation:none;grid-template-columns:minmax(98px,30%) 1fr;padding:1.65dvh 0}
+      #personal strong {display:block;font:400 clamp(46px,min(6.4vw,10dvh),120px)/1.12 var(--font-serif);letter-spacing:-.055em}
+      #personal p {max-width:43ch;font-size:clamp(16px,1.38vw,23px);line-height:1.55;margin:2.4dvh 0}
+      #personal .skills {border-top:1px solid #fff6;padding-top:2dvh;display:grid;gap:7px}
+      .skills div {display:grid;grid-template-columns:36% 1fr;font-size:clamp(14px,1.13vw,20px)}
+      .skills b {color:var(--highlight);font-weight:500}
+      #personal a {display:flex;align-items:center;gap:10px;border-bottom:1px solid #fff5;padding:clamp(9px,1.6dvh,22px) 2px;font-size:clamp(16px,1.5vw,26px);line-height:1.2;overflow-wrap:anywhere}
+      #personal a:after {content:"↗";color:var(--highlight);transition:transform .2s}
+      #personal a:hover:after {transform:translate(2px,-2px)}
+      #personal a:is(:hover,:focus-visible) {color:var(--highlight);outline-offset:-2px}
+      #personal a small {margin-left:auto;font-size:.7em;opacity:.8;white-space:nowrap}
+      .experience[data-planet="earth"] strong {font-size:clamp(40px,4.4vw,76px);margin-bottom:1.5dvh}
+      .experience:not(.content-revealing) .planet-content {opacity:0;visibility:hidden}
+      .content-revealing .stop,.content-revealing .stop-switch {animation:fact-rise .63s both}
+      .experience .portal-wrap {left:74%;top:49%;transform:translate(-50%,-50%);width:min(34vw,51dvh);text-align:center}
+      .experience .portal {aspect-ratio:1;border-radius:50%}
+      .portal:disabled {cursor:default}
+      .portal::after {
+        content:"";position:absolute;inset:-5%;border:1px solid #fff8;border-radius:50%;
+        outline:1px dashed #ffffff40;outline-offset:7px;transition:scale .4s;
+      }
+      .portal:hover::after {scale:1.035;border-color:var(--highlight)}
+      .portal-wrap .portal-heading {position:absolute;bottom:110%;width:100%;justify-content:center;gap:12px;letter-spacing:.13em;text-transform:uppercase;font-size:12px}
+      .portal-heading #next-name {font:600 13px var(--font-body);letter-spacing:.2em;margin:0}
+      .portal-wrap #restart, #continue {
+        position:absolute;top:calc(105% + 24px);bottom:auto;left:50%;translate:-50% 0;
+        padding:12px 22px;background:var(--highlight);color:#12100e;border-radius:40px;font-size:16px;
+        font-weight:600;white-space:nowrap;border:0;transition:filter .2s;
+      }
+      #restart:hover,#continue:hover {filter:brightness(1.13)}
+      .experience:not(.mask-revealing) .portal-wrap {opacity:0}
+      .experience.is-transitioning .planet-content {pointer-events:none}
+      @media(max-height:560px) and (orientation:landscape){
+        .experience .planet-content {gap:8px;top:74px;bottom:12px;width:48vw}
+        #personal strong,.experience[data-planet="earth"] strong {font-size:30px}
+        #personal strong br {display:none}
+        #personal p,.skills div,#personal a {font-size:13px}
+        .route button:before {display:none}
+        .experience .portal-wrap {top:53%;width:43dvh}
+        .portal-wrap #restart,#continue {top:calc(105% + 12px);padding:8px 13px;font-size:13px}
+        .portal-wrap .portal-heading {margin-bottom:0}
+      }
+      @media(max-width:760px) and (orientation:portrait), (max-aspect-ratio: 4/5) {
+        .experience {--pad:6vw}
+        .experience::after {background:linear-gradient(#05060c99,transparent 26%,#07080caa 48%,#060608ef 100%)}
+        .experience .header {height:7.5dvh;min-height:42px;border:0}
+        .brand {font-size:18px}
+        .experience .menu {height:30px;padding:0 14px;font-size:13px}
+        .route {position:absolute;top:100%;left:0;right:0;justify-content:space-between;border-top:1px solid #fff5;gap:5px}
+        .route button {font-size:14px}
+        .route button:before {font-size:10px;margin-right:4px}
+        .experience .portal-wrap {left:50%;top:28dvh;width:min(42vw,21dvh)}
+        .portal-wrap .portal-heading {bottom:auto;top:42%;left:calc(100% + 6vw);width:auto;display:grid;gap:2px;font-size:9px}
+        .portal-heading #next-name {font-size:10px}
+        .portal-wrap #restart, #continue {top:calc(105% + 12px);padding:7px 17px;font-size:14px}
+        .experience .planet-content {width:auto;left:var(--pad);right:var(--pad);top:48dvh;bottom:2dvh;gap:1.2dvh;justify-content:flex-start}
+        #planet-title {margin-right:auto;font-size:10px}
+        .stop-switch {gap:14px}
+        .stop-switch button {font-size:13px}
+        .stop {width:100%;padding-top:6px}
+        #personal strong,.experience[data-planet="earth"] strong {font-size:clamp(28px,8.2vw,56px);line-height:1.2}
+        #personal strong br {display:none}
+        #personal p {font-size:clamp(14px,1.95dvh,20px);margin:1.7dvh 0;line-height:1.4}
+        #personal a {padding:1.12dvh 2px;font-size:clamp(14px,1.95dvh,21px)}
+        .skills div {grid-template-columns:34% 1fr;font-size:clamp(12px,1.7dvh,18px)}
+        .stop .fact {display:grid;gap:5px;font-size:14px}
+      }
+
     </style>
   </head>
   <body id="top">
@@ -2373,32 +2502,27 @@
         <video id="preloader-video" muted playsinline preload="auto"></video>
         <div class="preloader-shade"></div>
       </div>
-      <img
-        class="floating-logo"
-        id="floating-logo"
-        src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/eb7e0f53-50cd-4af5-abc4-8b9a52cdc01b.svg"
-        alt=""
-      />
+      <div id="floating-logo" class="floating-logo" aria-hidden="true">hu</div>
       <div class="preloader-count" id="preloader-count" aria-live="polite">
         <span id="preloader-value">0</span><span class="percent">%</span>
       </div>
       <canvas id="scene-canvas" class="scene-canvas" aria-hidden="true"></canvas>
       <div class="shade"></div>
       <header class="header chrome">
-        <div class="header-actions">
-          <nav class="nav" aria-label="Portfolio">
-            <a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
-          </nav>
-          <button class="menu" id="back">Exit ×</button>
-        </div>
+        <div class="brand">hariom<span>.dev</span></div>
+        <nav class="route" aria-label="Planet Jump">
+          <button data-go="mars" data-step="01">About</button>
+          <button data-go="earth" data-step="02">Projects</button>
+          <button data-go="venus" data-step="03">Contact</button>
+        </nav>
+        <button class="menu" id="back">Exit ×</button>
       </header>
-      <aside class="planet-list chrome" aria-label="Planets"></aside>
       <canvas id="portal-canvas" class="portal-canvas" aria-hidden="true"></canvas>
       <section class="portal-wrap chrome" aria-label="Next destination">
         <div class="portal-heading">
-          <span>Next:</span
-          ><span><span id="next-number">[03]</span> <strong id="next-name">Earth</strong></span>
+          <span id="destination">Next</span><strong id="next-name">Earth</strong>
         </div>
+        <button id="continue">View projects →</button>
         <button class="portal" id="portal" type="button" aria-label="Travel to Earth">
           <video id="portal-video" muted playsinline preload="auto"></video
           ><img id="portal-image" alt="Mercury" />
@@ -2406,8 +2530,16 @@
         <button id="restart" hidden>Restart from Mars ↺</button>
       </section>
       <section class="planet-content chrome" aria-live="polite">
-        <h1 id="planet-title">MARS</h1>
-        <dl id="facts"></dl>
+        <div class="stop-switch">
+          <span id="planet-title">MARS</span>
+          <button aria-controls="personal" aria-pressed="true">About me</button>
+          <button aria-controls="facts" aria-pressed="false">Planet facts</button>
+        </div>
+        <div class="stop" data-view="personal">
+          <div id="personal"></div>
+
+          <dl id="facts"></dl>
+        </div>
       </section>
       <div class="transition-layer" aria-hidden="true">
         <video id="transition-video" muted playsinline preload="auto"></video>
@@ -2590,7 +2722,7 @@
           });
       });
       for (const v of clips) v.addEventListener("playing", () => v.classList.add("loaded"));
-      for (const img of all(".planet img,#floating-logo")) {
+      for (const img of all(".planet img")) {
         img.onerror = () => {
           if (img.id) {
             img.onerror = null;
@@ -2921,7 +3053,7 @@
         const w = (rect.width * k + W * e) * (e ? 1 : scale),
           h = (rect.height * k + H * e) * (e ? 1 : scale);
         if (w < 1 || h < 1) return;
-        const r = Math.min(90 * k * (e ? 1 : scale), w / 2, h / 2),
+        const r = Math.min(w, h) * k / 2,
           ax = (rx * k * Math.PI) / 180,
           ay = (ry * k * Math.PI) / 180;
         ctx.save();
@@ -2929,8 +3061,8 @@
         for (let i = 0; i < 4; i++) {
           const ox = (i < 2 ? 1 : -1) * (w / 2 - r),
             oy = (i === 1 || i === 2 ? 1 : -1) * (h / 2 - r);
-          for (let j = 0; j <= 10; j++) {
-            const theta = ((i - 1 + j / 10) * Math.PI) / 2,
+          for (let j = 0; j <= 24; j++) {
+            const theta = ((i - 1 + j / 24) * Math.PI) / 2,
               x = ox + r * Math.cos(theta),
               y = oy + r * Math.sin(theta);
             const p = 850 / (850 + x * Math.sin(ay) - y * Math.sin(ax));
@@ -2938,14 +3070,19 @@
           }
         }
         ctx.closePath();
+        ctx.strokeStyle = "rgba(255,255,255,.7)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
         ctx.clip();
+        // Center the horizon inside the moving aperture before the flight.
+        ctx.translate(x0 - W / 2, y0 - H / 2 + Math.max(0, H - W) * .07 * k);
         ctx.fillStyle = "#030303";
         ctx.fillRect(0, 0, W, H);
         const i = states[current].media,
           v = transition ? travelClip : preview;
         cover(
           ctx,
-          i === 4 ? (still.naturalWidth ? still : images[4]) : v.readyState >= 2 ? v : images["begin" + i],
+          i === 4 ? (still.complete && still.naturalWidth ? still : images[4]) : v.readyState >= 2 ? v : images["begin" + i],
         );
         if (transition) shade();
         ctx.restore();
@@ -2954,14 +3091,20 @@
         if (event.pointerType !== "mouse") return;
         mx = event.clientX;
         my = event.clientY;
-        if (!paused && pre.hidden) {
-          jump.classList.add("tracked");
-          cursor.classList.add("is-visible");
-          if (!busy) {
-            tx = (my / innerHeight - 0.5) * -33;
-            ty = (mx / innerWidth - 0.5) * 37.4;
-          }
+        const overPortal = !paused && !busy && !portal.disabled && event.target === portal;
+        if (overPortal && !jump.classList.contains("tracked")) {
+          cx = mx;
+          cy = my;
         }
+        jump.classList.toggle("tracked", overPortal);
+        cursor.classList.toggle("is-visible", overPortal);
+        if (!overPortal) {
+          tx = ty = 0;
+          return;
+        }
+        const rect = portal.getBoundingClientRect();
+        tx = ((my - rect.top) / rect.height - .5) * -28;
+        ty = ((mx - rect.left) / rect.width - .5) * 28;
       };
       jump.onpointerleave = () => {
         tx = ty = 0;
@@ -3032,13 +3175,71 @@
         if (!valid(id)) return false;
         return load(backup(i));
       }
+      const stopPanel = $(".stop");
+      const [personalButton, factsButton] = all(".stop-switch button");
+      function setView(view) {
+        stopPanel.dataset.view = view;
+        stopPanel.scrollTop = 0;
+        for (const button of [personalButton, factsButton])
+          button.setAttribute("aria-pressed", button.getAttribute("aria-controls") === view);
+      }
+      personalButton.onclick = () => setView("personal");
+      factsButton.onclick = () => setView("facts");
+      function showPortfolio(state) {
+        const personal = $("#personal");
+        personal.replaceChildren();
+        const heading = {mars:"About me", earth:"My projects", venus:"Contact"}[current];
+        personalButton.textContent = heading;
+        factsButton.textContent = "Planet facts";
+        function addLink(source, text, category = "") {
+          const link = document.createElement("a");
+          link.href = source.href;
+          link.textContent = text;
+          const detail = document.createElement("small");
+          detail.textContent = category;
+          link.append(detail);
+          if (link.protocol === "https:") {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+          }
+          personal.append(link);
+        }
+        if (current === "mars") {
+          personal.innerHTML = "<strong>Hariom <br>Upadhyay</strong><p>I’m a BSc Computer Science student. I build web apps and machine learning projects, from a loan comparison tool to a recommendation engine.</p>";
+          const skills = document.createElement("div");
+          skills.className = "skills";
+          all("#about dd").forEach((el,i) => {
+            const row = document.createElement("div");
+            const label = document.createElement("b");
+            label.textContent = ["Languages","Data tools","Web & 3D"][i];
+            row.append(label, el.textContent);
+            skills.append(row);
+          });
+          personal.append(skills);
+        } else if (current === "earth") {
+          personal.innerHTML = "<strong>Selected work</strong>";
+          all("#cards .card").forEach(card => addLink(card, card.querySelector("h3").textContent, card.dataset.group));
+        } else {
+          personal.innerHTML = "<strong>Get in touch</strong><p>Curious about a project or want to build something together? I’d love to hear from you.</p>";
+          for (const source of all('#contact > a, #contact .end a[href^="https:"]'))
+            addLink(source, source.textContent.trim());
+        }
+        setView("personal");
+      }
       function render() {
         const state = states[current],
           last = current === "venus";
         jump.dataset.planet = current;
+        showPortfolio(state);
         $("#planet-title").textContent = state.name.toUpperCase();
         $("#next-name").textContent = state.next;
-        $("#next-number").textContent = state.number;
+        $("#destination").textContent = last ? "Preview" : "Next";
+        $("#continue").hidden = last;
+        $("#continue").textContent = current === "mars" ? "View projects →" : "Get in touch →";
+        for (const btn of all(".route button")) {
+          if (btn.dataset.go === current) btn.setAttribute("aria-current","step");
+          else btn.removeAttribute("aria-current");
+        }
         $("#facts").innerHTML = state.facts
           .map(
             (f, i) =>
@@ -3051,20 +3252,6 @@
               "</dd></div>",
           )
           .join("");
-        const list = $(".planet-list");
-        list.innerHTML = ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"]
-          .map(
-            (n, i) =>
-              '<span style="--i:' +
-              i +
-              '" class="planet-item ' +
-              (n === state.name ? "active" : "") +
-              '">' +
-              n +
-              "</span>",
-          )
-          .join("");
-        retrigger(list, "is-switching");
         all(".background").forEach((v) => {
           v.classList.toggle("is-visible", v.id === current + "-background");
           if (v !== mars || current !== "mars") v.pause();
@@ -3172,6 +3359,8 @@
         const id = session,
           i = states[current].media;
         busy = true;
+        jump.classList.remove("tracked");
+        cursor.classList.remove("is-visible");
         tx = ty = 0;
         jump.classList.add("is-loading");
         try {
@@ -3213,12 +3402,11 @@
           if (!valid(id)) return;
           retrigger(jump, "content-revealing");
           await Promise.all([opening, ready]);
-          if (!paused) await sleep(450);
           if (!valid(id)) return;
           travelClip.pause();
           travelClip.removeAttribute("src");
           travelClip.load();
-          if (current === "venus") $("#restart").focus({ preventScroll: true });
+          (current === "venus" ? $("#restart") : portal).focus({ preventScroll: true });
         } finally {
           if (valid(id)) {
             busy = transition = false;
@@ -3250,7 +3438,30 @@
         e.preventDefault();
         closeJump();
       };
-      all(".nav a").forEach((a) => (a.onclick = closeJump));
+      $("#continue").onclick = travel;
+      async function navigateStop(target) {
+        if (transition || jump.classList.contains("is-loading") || !jump.open || !jump.classList.contains("intro-ready")) return;
+        if (target === current) return setView("personal");
+        const id = ++session;
+        busy = true;
+        jump.classList.remove("content-revealing","mask-revealing","is-loading");
+        scale = expansion = tx = ty = 0;
+        held = target !== "mars";
+        if (held) {
+          const image = images[target === "earth" ? "last1" : "last2"];
+          await image.decode();
+          if (!valid(id)) return;
+          cover(frozen,image);
+        }
+        current = target;
+        render();
+        if (!held && !paused) start(mars);
+        jump.classList.add("content-revealing","mask-revealing");
+        await animateValue(id, value => scale = value, 430);
+        if(valid(id)) busy = false;
+      }
+      for (const button of all(".route button"))
+        button.onclick = () => navigateStop(button.dataset.go);
       $(".cta a").onclick = (e) => {
         e.preventDefault();
         openJump();
